@@ -1,0 +1,12 @@
+--- Terminal 1 — the server was stopped (Ctrl+C) ---
+PS> Get-NetTCPConnection -LocalPort 9000 -State Listen | Measure-Object
+# listening sockets on port 9000: 0
+
+--- Terminal 2 — python tcp_client.py --station A站 ---
+PS> python tcp_client.py --station A站
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"A站"}  (+ newline boundary)
+  REFUSED  : nothing is listening on 127.0.0.1:9000.
+             Start the server first:  python tcp_server.py
+
+# exit code 3 after 2.4 s — no infinite wait

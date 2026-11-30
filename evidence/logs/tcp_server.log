@@ -1,0 +1,29 @@
+02:17:43 | INFO    | Loaded 3 observation(s) from C:\Users\mejba\AppData\Local\Temp\ch3_selftest_0sl1j6l6\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9100
+  Data file      : C:\Users\mejba\AppData\Local\Temp\ch3_selftest_0sl1j6l6\observations.csv
+  Records loaded : 3
+      - A站       21.7 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+02:17:43 | INFO    | Listening on 127.0.0.1:9100 (Ctrl+C to stop)
+02:17:43 | INFO    | Connection accepted from 127.0.0.1:61608
+02:17:43 | INFO    | Request  <- '{"station":"A站"}'
+02:17:43 | INFO    | Response -> {"ok":true,"station":"A站","temperature":21.7}
+02:17:43 | INFO    | Connection with 127.0.0.1:61608 closed in 15.4 ms
+02:17:45 | INFO    | Connection accepted from 127.0.0.1:61610
+02:17:45 | INFO    | Request  <- '{"station":"A站"}'
+02:17:45 | INFO    | Response -> {"ok":true,"station":"A站","temperature":21.7}
+02:17:45 | INFO    | Connection with 127.0.0.1:61610 closed in 0.6 ms
+02:17:45 | INFO    | Connection accepted from 127.0.0.1:61612
+02:17:45 | INFO    | Request  <- '{"station":"C站"}'
+02:17:45 | INFO    | Response -> {"ok":true,"station":"C站","temperature":25.5}
+02:17:45 | INFO    | Connection with 127.0.0.1:61612 closed in 196.4 ms
+02:17:45 | INFO    | Connection accepted from 127.0.0.1:61613
+02:17:45 | INFO    | Request  <- '{"station":"C站"}'
+02:17:45 | INFO    | Response -> {"ok":true,"station":"C站","temperature":25.5}
+02:17:45 | INFO    | Connection with 127.0.0.1:61613 closed in 116.1 ms

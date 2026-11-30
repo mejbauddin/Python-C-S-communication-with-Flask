@@ -1,0 +1,31 @@
+--- Terminal 1 — python tcp_server.py ---
+00:31:40 | INFO    | Loaded 3 observation(s) from data\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9000
+  Data file      : data\observations.csv
+  Records loaded : 3
+      - A站       22.5 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+00:31:40 | INFO    | Listening on 127.0.0.1:9000 (Ctrl+C to stop)
+00:31:42 | INFO    | Connection accepted from 127.0.0.1:54051
+00:31:42 | INFO    | Request  <- '{"station":"A站"}'
+00:31:42 | INFO    | Response -> {"ok":true,"station":"A站","temperature":22.5}
+00:31:42 | INFO    | Connection with 127.0.0.1:54051 closed in 19.7 ms
+
+--- Terminal 2 — python tcp_client.py --station A站 ---
+PS> python tcp_client.py --station A站
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"A站"}  (+ newline boundary)
+  response :
+    {
+      "ok": true,
+      "station": "A站",
+      "temperature": 22.5
+    }
+  round trip: 0.7 ms
+  RESULT   : A站 = 22.5 °C

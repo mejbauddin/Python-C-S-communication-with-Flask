@@ -1,0 +1,19 @@
+--- Terminal 3 — HTTP interface (curl) ---
+PS> curl.exe -s -w "\nHTTP %{http_code} · %{content_type}\n" "http://127.0.0.1:5000/api/observations"
+{"count":3,"records":[{"station":"A站","temperature":22.5},{"station":"B站","temperature":19.0},{"station":"C站","temperature":25.5}]}
+
+HTTP 200 · application/json
+
+PS> curl.exe -s -w "\nHTTP %{http_code} · %{content_type}\n" "http://127.0.0.1:5000/api/observations?station=A%E7%AB%99"
+{"count":1,"records":[{"station":"A站","temperature":22.5}]}
+
+HTTP 200 · application/json
+
+PS> curl.exe -s -w "\nHTTP %{http_code} · %{content_type}\n" "http://127.0.0.1:5000/api/observations?station=Z%E7%AB%99"
+{"count":0,"records":[]}
+
+HTTP 200 · application/json
+
+PS> curl.exe -s "http://127.0.0.1:5000/api/summary"
+{"count":3,"average":22.33,"minimum":19.0,"maximum":25.5,"warmest_station":"C站","coldest_station":"B站"}
+

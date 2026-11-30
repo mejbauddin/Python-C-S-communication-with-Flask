@@ -1,0 +1,21 @@
+--- Terminal 1 — unknown station is not an error for the server ---
+00:31:43 | INFO    | Connection accepted from 127.0.0.1:54053
+00:31:43 | INFO    | Request  <- '{"station":"Z站"}'
+00:31:43 | INFO    | Station 'Z站' not found in observations.csv
+00:31:43 | INFO    | Response -> {"ok":false,"error":"station_not_found"}
+00:31:43 | INFO    | Connection with 127.0.0.1:54053 closed in 11.9 ms
+
+--- Terminal 2 — python tcp_client.py --station Z站 ---
+PS> python tcp_client.py --station Z站
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"Z站"}  (+ newline boundary)
+  response :
+    {
+      "ok": false,
+      "error": "station_not_found"
+    }
+  round trip: 1.6 ms
+  RESULT   : station not found -- no temperature was returned.
+             (Unknown stations are never given a fabricated value.)
+
+# the process exit code is 6 (station_not_found)

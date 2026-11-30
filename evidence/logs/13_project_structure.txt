@@ -1,0 +1,62 @@
+--- Submission package — tree /F /A ---
+Folder PATH listing for volume STUDY
+Volume serial number is 22F0-49B9
+E:\5th semester\python data processing\Hw Flask\20243120031_UDDIN_MEJBAH_第3章作业
+|   api_client.py
+|   app.py
+|   observations.py
+|   protocol.py
+|   README.md
+|   REPORT.md
+|   requirements.txt
+|   selftest.py
+|   Submission_Report.docx
+|   Submission_Report.pdf
+|   tcp_client.py
+|   tcp_server.py
+|   
++---data
+|       observations.csv
+|       
++---evidence
+|   |   01_tcp_a_station.png
+|   |   02_tcp_b_station.png
+|   |   03_tcp_unknown_station.png
+|   |   04_tcp_bad_request.png
+|   |   05_client_connection_refused.png
+|   |   06_web_query_a.png
+|   |   07_web_query_z.png
+|   |   08_api_observations.png
+|   |   09_http_wire.png
+|   |   10_csv_updated_consistency.png
+|   |   11_chunked_message.png
+|   |   12_selftest_suite.png
+|   |   13_project_structure.png
+|   |   14_python_http_client.png
+|   |   15_environment.png
+|   |   selftest.json
+|   |   
+|   \---logs
+|           01_tcp_a_station.txt
+|           02_tcp_b_station.txt
+|           03_tcp_unknown_station.txt
+|           04_tcp_bad_request.txt
+|           05_client_connection_refused.txt
+|           08_api_observations.txt
+|           09_http_wire.txt
+|           10_csv_updated_consistency.txt
+|           11_chunked_message.txt
+|           12_selftest_suite.txt
+|           13_project_structure.txt
+|           14_python_http_client.txt
+|           15_environment.txt
+|           flask_server.log
+|           manual_flask.log
+|           manual_tcp_server.log
+|           selftest_report.txt
+|           tcp_server.log
+|           
+\---templates
+        404.html
+        index.html
+        

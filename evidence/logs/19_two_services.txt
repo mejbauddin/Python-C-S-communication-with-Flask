@@ -1,0 +1,29 @@
+--- data/observations.csv — the single source of truth ---
+PS> Get-Content data\observations.csv
+station,temperature
+A站,22.5
+B站,19.0
+C站,25.5
+
+# UTF-8, 3 records, parsed by observations.py for both services
+
+--- Service 1 — custom TCP, port 9000 ---
+02:26:29 | INFO    | Loaded 3 observation(s) from data\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9000
+  Data file      : data\observations.csv
+  Records loaded : 3
+      - A站       22.5 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+02:26:29 | INFO    | Listening on 127.0.0.1:9000 (Ctrl+C to stop)
+
+--- Service 2 — Flask HTTP, port 5000 ---
+ * Serving Flask app 'app'
+ * Running on http://127.0.0.1:5000
+PS> curl.exe -s http://127.0.0.1:5000/api/observations
+{"count":3,"records":[{"station":"A站","temperature":22.5},{"station":"B站","temperature":19.0},{"station":"C站","temperature":25.5}]}

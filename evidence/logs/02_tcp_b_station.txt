@@ -1,0 +1,18 @@
+--- Terminal 1 — server still running (no restart) ---
+00:31:42 | INFO    | Connection accepted from 127.0.0.1:54052
+00:31:42 | INFO    | Request  <- '{"station":"B站"}'
+00:31:42 | INFO    | Response -> {"ok":true,"station":"B站","temperature":19.0}
+00:31:42 | INFO    | Connection with 127.0.0.1:54052 closed in 15.6 ms
+
+--- Terminal 2 — python tcp_client.py --station B站 ---
+PS> python tcp_client.py --station B站
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"B站"}  (+ newline boundary)
+  response :
+    {
+      "ok": true,
+      "station": "B站",
+      "temperature": 19.0
+    }
+  round trip: 0.7 ms
+  RESULT   : B站 = 19.0 °C

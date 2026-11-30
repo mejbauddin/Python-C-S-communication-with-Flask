@@ -1,0 +1,90 @@
+{
+  "student": {
+    "name": "UDDIN MEJBAH",
+    "id": "20243120031",
+    "major": "Software Engineering"
+  },
+  "generated_at": "2026-11-30 02:17:45",
+  "python": "3.13.18",
+  "flask": "3.1.3",
+  "platform": "Windows 11",
+  "tcp_port": 9100,
+  "http_port": 5055,
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "id": 1,
+      "title": "Start the TCP server, query A站 from the client",
+      "expected": "A站 / 22.5 °C, client exit code 0",
+      "actual": "A站 / 22.5 °C, client exit 0",
+      "status": "PASS",
+      "evidence": "evidence/01_tcp_a_station.png"
+    },
+    {
+      "id": 2,
+      "title": "Second query B站 without restarting the server",
+      "expected": "B站 / 19.0 °C and the server still accepts connections",
+      "actual": "B站 / 19.0 °C, server alive=True",
+      "status": "PASS",
+      "evidence": "evidence/02_tcp_b_station.png"
+    },
+    {
+      "id": 3,
+      "title": "Query an unknown station Z站",
+      "expected": "station_not_found, then the server keeps serving (C站 still answers)",
+      "actual": "station_not_found, client exit 6, next query ok=True",
+      "status": "PASS",
+      "evidence": "evidence/03_tcp_unknown_station.png"
+    },
+    {
+      "id": 4,
+      "title": "Malformed requests, then a valid one",
+      "expected": "bad_request for truncated / wrong-member / non-string / blank station; the next valid query still works",
+      "actual": "truncated=bad_request, wrong member=bad_request, non-string=bad_request, blank=bad_request, next ok=True",
+      "status": "PASS",
+      "evidence": "evidence/04_tcp_bad_request.png"
+    },
+    {
+      "id": 5,
+      "title": "Run the client while the server is stopped",
+      "expected": "A clear connection-failure message, no infinite wait (and exit code 3)",
+      "actual": "client exit 3 after 2.3 s · “REFUSED  : nothing is listening on 127.0.0.1:9100.”",
+      "status": "PASS",
+      "evidence": "evidence/05_client_connection_refused.png"
+    },
+    {
+      "id": 6,
+      "title": "Open / in a browser and query A站 and Z站",
+      "expected": "/?station=A站 shows 22.5 °C; /?station=Z站 shows an explicit “no observation” message",
+      "actual": "A站 page 200 + 22.5=True; Z站 page 200 + not-found=True",
+      "status": "PASS",
+      "evidence": "evidence/06_web_page_a_station.png"
+    },
+    {
+      "id": 7,
+      "title": "GET /api/observations, then filter A站 and Z站",
+      "expected": "count 3 / 1 / 0, numeric temperature, empty list for an unknown station",
+      "actual": "counts 3 / 1 / 0 / blank 3, numeric=True",
+      "status": "PASS",
+      "evidence": "evidence/07_api_endpoints.png"
+    },
+    {
+      "id": 8,
+      "title": "Change one temperature in the CSV and restart both services",
+      "expected": "22.5 → 21.7 in both the socket answer and the JSON API, identical value",
+      "actual": "before: tcp 22.5 / http 22.5; after: tcp 21.7 / http 21.7",
+      "status": "PASS",
+      "evidence": "evidence/08_csv_consistency.png"
+    },
+    {
+      "id": 9,
+      "title": "Advanced: send a Chinese request in several pieces",
+      "expected": "The server waits for the ‘\\n’ boundary and still answers C站 / 25.5 °C",
+      "actual": "6-segment request → C站 / 25.5 °C, --chunked client exit 0",
+      "status": "PASS",
+      "evidence": "evidence/09_chunked_message.png"
+    }
+  ]
+}

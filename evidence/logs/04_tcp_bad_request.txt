@@ -1,0 +1,95 @@
+--- Terminal 1 — four malformed messages, then a valid one ---
+02:33:48 | INFO    | Loaded 3 observation(s) from data\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9000
+  Data file      : data\observations.csv
+  Records loaded : 3
+      - A站       22.5 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+02:33:48 | INFO    | Listening on 127.0.0.1:9000 (Ctrl+C to stop)
+02:33:48 | INFO    | Connection accepted from 127.0.0.1:49681
+02:33:48 | INFO    | Request  <- '{"station":"A站"'
+02:33:48 | WARNING | bad_request: message is not valid JSON: Expecting ',' delimiter
+02:33:48 | INFO    | Response -> {"ok":false,"error":"bad_request"}
+02:33:48 | INFO    | Connection with 127.0.0.1:49681 closed in 0.4 ms
+02:33:48 | INFO    | Connection accepted from 127.0.0.1:49682
+02:33:48 | INFO    | Request  <- '{"city":"A站"}'
+02:33:48 | WARNING | bad_request: request object has no 'station' member
+02:33:48 | INFO    | Response -> {"ok":false,"error":"bad_request"}
+02:33:48 | INFO    | Connection with 127.0.0.1:49682 closed in 0.3 ms
+02:33:49 | INFO    | Connection accepted from 127.0.0.1:49683
+02:33:49 | INFO    | Request  <- '{"station":42}'
+02:33:49 | WARNING | bad_request: 'station' must be a string
+02:33:49 | INFO    | Response -> {"ok":false,"error":"bad_request"}
+02:33:49 | INFO    | Connection with 127.0.0.1:49683 closed in 21.8 ms
+02:33:49 | INFO    | Connection accepted from 127.0.0.1:49687
+02:33:49 | INFO    | Request  <- '{"station":"   "}'
+02:33:49 | WARNING | bad_request: 'station' must not be empty
+02:33:49 | INFO    | Response -> {"ok":false,"error":"bad_request"}
+02:33:49 | INFO    | Connection with 127.0.0.1:49687 closed in 0.3 ms
+02:33:49 | INFO    | Connection accepted from 127.0.0.1:49688
+02:33:49 | INFO    | Request  <- '{"station":"A站"}'
+02:33:49 | INFO    | Response -> {"ok":true,"station":"A站","temperature":22.5}
+02:33:49 | INFO    | Connection with 127.0.0.1:49688 closed in 0.3 ms
+
+--- Terminal 2 — every bad request answered; the service recovers ---
+PS> python tcp_client.py --raw '{"station":"A站"'     # truncated JSON
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"A站"  (+ newline boundary)
+  response :
+    {
+      "ok": false,
+      "error": "bad_request"
+    }
+  round trip: 0.5 ms
+  RESULT   : request rejected by the server (bad_request).
+
+PS> python tcp_client.py --raw '{"city":"A站"}'     # no 'station' member
+Observation query client  ->  127.0.0.1:9000
+  request  : {"city":"A站"}  (+ newline boundary)
+  response :
+    {
+      "ok": false,
+      "error": "bad_request"
+    }
+  round trip: 0.4 ms
+  RESULT   : request rejected by the server (bad_request).
+
+PS> python tcp_client.py --raw '{"station":42}'     # station is a number
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":42}  (+ newline boundary)
+  response :
+    {
+      "ok": false,
+      "error": "bad_request"
+    }
+  round trip: 0.4 ms
+  RESULT   : request rejected by the server (bad_request).
+
+PS> python tcp_client.py --raw '{"station":"   "}'     # blank station
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"   "}  (+ newline boundary)
+  response :
+    {
+      "ok": false,
+      "error": "bad_request"
+    }
+  round trip: 0.4 ms
+  RESULT   : request rejected by the server (bad_request).
+
+PS> python tcp_client.py --station A站
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"A站"}  (+ newline boundary)
+  response :
+    {
+      "ok": true,
+      "station": "A站",
+      "temperature": 22.5
+    }
+  round trip: 0.4 ms
+  RESULT   : A站 = 22.5 °C

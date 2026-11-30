@@ -1,0 +1,8 @@
+--- Terminal — what “UTF-8 JSON line” means at byte level ---
+PS> python -c "..."     # encode one request and inspect its bytes
+wire bytes : b'{"station":"A\xe7\xab\x99"}'
+length     : 18 bytes
+hex        : 7b 22 73 74 61 74 69 6f 6e 22 3a 22 41 e7 ab 99 22 7d
+char 站    : e7 ab 99 = 3 bytes
+split      : b'{"station":' + b'"A\xe7\xab\x99"}'
+decode half: '{"station":' <- one broken character

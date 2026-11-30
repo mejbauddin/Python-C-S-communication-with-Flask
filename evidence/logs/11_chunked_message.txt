@@ -1,0 +1,36 @@
+--- Terminal 1 — the server assembles the fragments ---
+00:32:03 | INFO    | Loaded 3 observation(s) from data\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9000
+  Data file      : data\observations.csv
+  Records loaded : 3
+      - A站       22.5 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+00:32:03 | INFO    | Listening on 127.0.0.1:9000 (Ctrl+C to stop)
+00:32:04 | INFO    | Connection accepted from 127.0.0.1:61489
+00:32:04 | INFO    | Request  <- '{"station":"C站"}'
+00:32:04 | INFO    | Response -> {"ok":true,"station":"C站","temperature":25.5}
+00:32:04 | INFO    | Connection with 127.0.0.1:61489 closed in 117.5 ms
+
+--- Terminal 2 — one request split into segments (--chunked) ---
+PS> python tcp_client.py --station C站 --chunked
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"C站"}  (+ newline boundary)
+  sending in 3 separate segments to exercise the boundary rule:
+    segment 1: b'{"station":'  (11 bytes)
+    segment 2: b'"C\xe7'  (3 bytes)
+    segment 3: b'\xab\x99"}\n'  (5 bytes)
+    (a multi-byte character is split across segments)
+  response :
+    {
+      "ok": true,
+      "station": "C站",
+      "temperature": 25.5
+    }
+  round trip: 0.1 ms
+  RESULT   : C站 = 25.5 °C

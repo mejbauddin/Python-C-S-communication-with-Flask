@@ -1,0 +1,15 @@
+--- Terminal 3 — Flask development server log (real requests) ---
+PS> curl.exe -s -o NUL "http://127.0.0.1:5000/"
+PS> curl.exe -s -o NUL "http://127.0.0.1:5000/api/observations"
+127.0.0.1 - - [30/Nov/2026 02:25:57] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [30/Nov/2026 02:25:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:00] "GET /?station=A站 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:00] "GET /api/observations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:01] "GET /healthz HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:03] "GET /api/observations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:31] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:31] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [30/Nov/2026 02:26:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:34] "GET /?station=A站 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:34] "GET /api/observations HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 02:26:35] "GET /healthz HTTP/1.1" 200 -

@@ -1,0 +1,62 @@
+--- Terminal 1 — edit the shared CSV ---
+PS> Get-Content data\observations.csv
+station,temperature
+A站,22.5
+B站,19.0
+C站,25.5
+
+PS> (Get-Content data\observations.csv) -replace 'A站,22.5','A站,21.7' | Set-Content data\observations.csv
+
+PS> Get-Content data\observations.csv
+station,temperature
+A站,21.7
+B站,19.0
+C站,25.5
+
+--- Terminal 2 — restart the socket server, same query ---
+00:31:40 | INFO    | Loaded 3 observation(s) from data\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9000
+  Data file      : data\observations.csv
+  Records loaded : 3
+      - A站       22.5 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+00:31:40 | INFO    | Listening on 127.0.0.1:9000 (Ctrl+C to stop)
+00:32:01 | INFO    | Loaded 3 observation(s) from data\observations.csv
+====================================================================
+  Observation TCP server  |  Chapter 3 Assignment -- Task A
+====================================================================
+  Listen address : tcp://127.0.0.1:9000
+  Data file      : data\observations.csv
+  Records loaded : 3
+      - A站       21.7 °C
+      - B站       19.0 °C
+      - C站       25.5 °C
+  Protocol       : one UTF-8 JSON line per message, '\n' terminated
+====================================================================
+00:32:01 | INFO    | Listening on 127.0.0.1:9000 (Ctrl+C to stop)
+00:32:02 | INFO    | Connection accepted from 127.0.0.1:61487
+00:32:02 | INFO    | Request  <- '{"station":"A站"}'
+00:32:02 | INFO    | Response -> {"ok":true,"station":"A站","temperature":21.7}
+00:32:02 | INFO    | Connection with 127.0.0.1:61487 closed in 15.3 ms
+
+PS> python tcp_client.py --station A站
+Observation query client  ->  127.0.0.1:9000
+  request  : {"station":"A站"}  (+ newline boundary)
+  response :
+    {
+      "ok": true,
+      "station": "A站",
+      "temperature": 21.7
+    }
+  round trip: 0.8 ms
+  RESULT   : A站 = 21.7 °C
+
+--- Terminal 3 — restart Flask, same query over HTTP ---
+PS> curl.exe -s "http://127.0.0.1:5000/api/observations?station=A站"
+{"count":1,"records":[{"station":"A站","temperature":21.7}]}

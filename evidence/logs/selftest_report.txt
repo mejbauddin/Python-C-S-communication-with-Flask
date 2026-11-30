@@ -1,0 +1,42 @@
+==============================================================================
+  AUTOMATED ACCEPTANCE SUITE -- Chapter 3 Assignment
+  Student: UDDIN MEJBAH (20243120031) -- Software Engineering
+==============================================================================
+  Python   : 3.13.18 (Windows 11)
+  Flask    : 3.1.3
+  Data     : E:\5th semester\python data processing\Hw Flask\20243120031_UDDIN_MEJBAH_第3章作业\data\observations.csv
+==============================================================================
+
+  --------------------------------------------------------------------------
+  ID  RESULT   SELF-TEST ITEM
+  --------------------------------------------------------------------------
+  [ 1]  PASS   Start the TCP server, query A站 from the client
+        expected : A站 / 22.5 °C, client exit code 0
+        actual   : A站 / 22.5 °C, client exit 0
+  [ 2]  PASS   Second query B站 without restarting the server
+        expected : B站 / 19.0 °C and the server still accepts connections
+        actual   : B站 / 19.0 °C, server alive=True
+  [ 3]  PASS   Query an unknown station Z站
+        expected : station_not_found, then the server keeps serving (C站 still answers)
+        actual   : station_not_found, client exit 6, next query ok=True
+  [ 4]  PASS   Malformed requests, then a valid one
+        expected : bad_request for truncated / wrong-member / non-string / blank station; the next valid query still works
+        actual   : truncated=bad_request, wrong member=bad_request, non-string=bad_request, blank=bad_request, next ok=True
+  [ 5]  PASS   Run the client while the server is stopped
+        expected : A clear connection-failure message, no infinite wait (and exit code 3)
+        actual   : client exit 3 after 2.3 s · “REFUSED  : nothing is listening on 127.0.0.1:9100.”
+  [ 6]  PASS   Open / in a browser and query A站 and Z站
+        expected : /?station=A站 shows 22.5 °C; /?station=Z站 shows an explicit “no observation” message
+        actual   : A站 page 200 + 22.5=True; Z站 page 200 + not-found=True
+  [ 7]  PASS   GET /api/observations, then filter A站 and Z站
+        expected : count 3 / 1 / 0, numeric temperature, empty list for an unknown station
+        actual   : counts 3 / 1 / 0 / blank 3, numeric=True
+  [ 8]  PASS   Change one temperature in the CSV and restart both services
+        expected : 22.5 → 21.7 in both the socket answer and the JSON API, identical value
+        actual   : before: tcp 22.5 / http 22.5; after: tcp 21.7 / http 21.7
+  [ 9]  PASS   Advanced: send a Chinese request in several pieces
+        expected : The server waits for the ‘\n’ boundary and still answers C站 / 25.5 °C
+        actual   : 6-segment request → C站 / 25.5 °C, --chunked client exit 0
+  --------------------------------------------------------------------------
+  RESULT: 9/9 checks passed, 0 failed, 10.5 s
+  PORTS : TCP 127.0.0.1:9100   HTTP 127.0.0.1:5055

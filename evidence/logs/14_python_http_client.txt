@@ -1,0 +1,12 @@
+--- Terminal 3 — python api_client.py --summary ---
+PS> python api_client.py --summary
+GET http://127.0.0.1:5000/api/observations
+count = 3
+----------------------------------
+station    temperature   °C
+----------------------------------
+A站                22.5
+B站                19.0
+C站                25.5
+----------------------------------
+average 22.33 °C  (min 19.0 °C at B站, max 25.5 °C at C站)
